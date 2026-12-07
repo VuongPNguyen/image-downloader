@@ -17,6 +17,18 @@ python gui.py
 python download_image.py --help
 ```
 
+## Install as a library
+
+```powershell
+pip install "git+https://github.com/VuongPNguyen/image-downloader.git@v1.1.0"
+```
+
+This installs the `download_image` and `gui` modules, plus two commands: `image-downloader` (command line) and `image-downloader-gui`.
+
+```python
+from download_image import download_chapters
+```
+
 ## Build the exe yourself
 
 ```powershell
