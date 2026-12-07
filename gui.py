@@ -231,6 +231,8 @@ $toast = [Windows.UI.Notifications.ToastNotification]::new($xml)
             text=True,
             timeout=15,
             check=False,
+            # Keep a console window from flashing up when running as a windowed exe.
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         if completed.returncode != 0:
             messagebox.showinfo(title, message)

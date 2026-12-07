@@ -1,0 +1,40 @@
+# Builds ImageDownloader.exe on Windows and attaches it to a GitHub Release.
+# Trigger: push a tag like v1.0.0  (git tag v1.0.0; git push origin v1.0.0)
+# or run it manually from the Actions tab, which builds a downloadable artifact only.
+name: Build and release exe
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Build exe
+        shell: pwsh
+        run: ./build_exe.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ImageDownloader
+          path: dist/ImageDownloader.exe
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${{ github.ref_name }}" dist/ImageDownloader.exe
+          --title "${{ github.ref_name }}" --generate-notes
